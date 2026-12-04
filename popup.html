@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HLS Master &amp; yt-dlp Builder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <h1>HLS Master &amp; yt-dlp Builder</h1>
+    <button id="clearBtn" type="button">Clear</button>
+  </header>
+
+  <section class="controls">
+    <div class="row">
+      <input id="filename" type="text" placeholder="Output filename (without extension)">
+      <select id="shell" title="Target shell syntax">
+        <option value="ps7">PowerShell 7</option>
+        <option value="ps5">PowerShell 5.1</option>
+        <option value="bash">Bash / Zsh</option>
+      </select>
+    </div>
+
+    <div class="row limits">
+      <label title="Video stream download rate limit">
+        Video
+        <input id="videoRate" type="text" value="5M">
+      </label>
+      <label title="Audio stream download rate limit (lower prevents 429)">
+        Audio
+        <input id="audioRate" type="text" value="250K">
+      </label>
+      <label title="Delay between metadata requests in seconds">
+        Sleep
+        <input id="sleep" type="number" step="0.5" min="0" value="1.5">s
+      </label>
+    </div>
+
+    <div class="row checks">
+      <label><input id="multiAudio" type="checkbox" checked> All audio tracks (MKV)</label>
+      <label><input id="embedSubs" type="checkbox" checked> Playlist subtitles</label>
+      <label title="Uses yt-dlp --impersonate chrome for streams and external subtitles">
+        <input id="impersonate" type="checkbox" checked> Impersonate Chrome
+      </label>
+    </div>
+  </section>
+
+  <main id="content"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
